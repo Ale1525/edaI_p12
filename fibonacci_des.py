@@ -1,12 +1,18 @@
-def fibonacci_des(n):
-    if  n <= 1:
-        return n
+# Memoria inicial con casos base
+memoria = {1: 0, 2: 1, 3: 1}
 
-dp = [0] * [n +1]
+def fibonacci_iterativo_v2(numero):
+    f1, f2 = 0, 1
+    for i in range(1, numero - 1):
+        f1, f2 = f2, f1 + f2
+    return f2
 
-dp[0] = 0
-dp[1] = 1
-
-for i in range(2, n+1):
-    dp[i] = dp(i - 1) +dp(i - 2)
-return dp(n)
+def fibonacci_top_down(numero):
+    if numero in memoria:
+        # HIT: ya calculado, retorna directo
+        return memoria[numero]
+    # MISS: calcular y guardar en memoria
+    f = (fibonacci_iterativo_v2(numero - 1)
+       + fibonacci_iterativo_v2(numero - 2))
+    memoria[numero] = f
+    return memoria[numero]

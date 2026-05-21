@@ -1,7 +1,9 @@
-memo = {0:1, 1:1}
-
-def fibonacci_asc(n):
-    if n in memo:
-        return memo(n)
-
-memon(n) = fibonacci_asc(n - 1) + fibonacci_asc(n - 2)
+def fibonacci_bottom_up(numero):
+    # Tabla con los casos base ya resueltos
+    f_parciales = [0, 1, 1]
+    while len(f_parciales) < numero:
+        f_parciales.append(
+            f_parciales[-1] + f_parciales[-2]
+        )
+        print(f_parciales)
+    return f_parciales[numero - 1]
