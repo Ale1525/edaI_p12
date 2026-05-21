@@ -1,3 +1,5 @@
+from insertionSort import insertionSort
+from quickSort import quicksort
 import random
 from time import time
 import matplotlib.pyplot as plt
